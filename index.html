@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>WhatsApp Messaging App</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f4f6fb;
+        margin: 0;
+      }
+      .container {
+        max-width: 650px;
+        margin: 40px auto;
+        background: #fff;
+        padding: 20px;
+        border-radius: 14px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+      }
+      h2 {
+        text-align: center;
+        margin-top: 0;
+      }
+      label {
+        font-weight: 600;
+        margin-top: 12px;
+        display: block;
+      }
+      input,
+      textarea,
+      select {
+        width: 100%;
+        padding: 10px;
+        margin-top: 6px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+      }
+      textarea {
+        height: 170px;
+      }
+      button {
+        width: 100%;
+        padding: 12px;
+        border: none;
+        border-radius: 10px;
+        margin-top: 12px;
+        font-size: 15px;
+        cursor: pointer;
+      }
+      .send {
+        background: #25d366;
+        color: white;
+      }
+      .template {
+        background: #e8f3ff;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>WhatsApp Message Sender</h2>
+
+      <label>Client WhatsApp Number (with country code)</label>
+      <input id="phone" placeholder="+919876543210" />
+
+      <label>Message Text</label>
+      <textarea
+        id="message"
+        placeholder="Message will appear here..."
+      ></textarea>
+
+      <button class="template" onclick="templateThankVerify()">
+        Thank you + verify event details
+      </button>
+
+      <button class="template" onclick="templateVerifiedPayment()">
+        Thanks for verification + delivery date + payment link
+      </button>
+
+      <button class="send" onclick="sendWhatsApp()">Send on WhatsApp</button>
+    </div>
+
+    <script>
+      function templateThankVerify() {
+        document.getElementById("message").value = `Hello 👋
+Thank you for placing your order with our Invitation Agency 🎉
+
+Please verify your event details below:
+
+Event type: ______
+Name(s) on invitation: ______
+Event date & time: ______
+Venue: ______
+Design code selected: ______
+Tone / style selected: ______
+
+👉 Please reply with “CONFIRMED” or send corrections if anything needs to be changed.`;
+      }
+
+      function templateVerifiedPayment() {
+        document.getElementById(
+          "message"
+        ).value = `Thank you for verifying your event details 👍
+
+Your order is now ready to be processed.
+
+🕒 Expected date of delivery: ______
+📲 Final files will be delivered via this WhatsApp number.
+
+To confirm your order, please complete the payment using the link below:
+🔗 Payment link: ________
+
+Once payment is received, we will start designing your invitation ✨`;
+      }
+
+      function sendWhatsApp() {
+        const phone = document.getElementById("phone").value.trim();
+        const message = encodeURIComponent(
+          document.getElementById("message").value.trim()
+        );
+
+        if (!phone || !message) {
+          alert("Please enter the phone number and message.");
+          return;
+        }
+
+        const url = `https://wa.me/${phone}?text=${message}`;
+        window.open(url, "_blank");
+      }
+    </script>
+  </body>
+</html>
